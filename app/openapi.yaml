@@ -1,0 +1,90 @@
+openapi: 3.0.0
+info:
+  title: Course Catalog API
+  version: 1.0.0
+paths:
+  /courses:
+    get:
+      summary: Get all courses
+      responses:
+        '200':
+          description: A list of courses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    code:
+                      type: string
+                    name:
+                      type: string
+                    credits:
+                      type: integer
+    post:
+      summary: Add a new course
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                name:
+                  type: string
+                credits:
+                  type: integer
+      responses:
+        '201':
+          description: Created
+  /courses/{course_id}:
+    get:
+      summary: Get a course by ID
+      parameters:
+        - in: path
+          name: course_id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: A course object
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: integer
+                  code:
+                    type: string
+                  name:
+                    type: string
+                  credits:
+                    type: integer
+    put:
+      summary: Update a course
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                name:
+                  type: string
+                credits:
+                  type: integer
+      responses:
+        '200':
+          description: Updated
+    delete:
+      summary: Delete a course
+      responses:
+        '204':
+          description: Deleted

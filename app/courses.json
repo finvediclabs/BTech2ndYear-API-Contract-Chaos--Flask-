@@ -1,0 +1,14 @@
+[
+    {
+        "id": 1,
+        "code": "CS101",
+        "name": "Introduction to Computer Science",
+        "credits": 4
+    },
+    {
+        "id": 2,
+        "code": "MA101",
+        "name": "Calculus I",
+        "credits": 3
+    }
+]

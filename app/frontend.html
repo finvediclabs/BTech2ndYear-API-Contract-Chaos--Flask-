@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Course Catalog Frontend</title>
+    <script>
+        async function fetchCourses() {
+            const res = await fetch('http://localhost:5000/courses');
+            const data = await res.json();
+            document.getElementById('output').textContent = JSON.stringify(data, null, 2);
+        }
+        window.onload = fetchCourses;
+    </script>
+</head>
+<body>
+    <h1>Course Catalog Frontend</h1>
+    <pre id="output">Loading...</pre>
+</body>
+</html>
